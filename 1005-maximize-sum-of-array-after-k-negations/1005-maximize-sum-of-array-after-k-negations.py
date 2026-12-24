@@ -1,11 +1,14 @@
 class Solution:
     def largestSumAfterKNegations(self, nums: list[int], k: int) -> int:
         nums.sort()
-
-        while k > 0:
-            nums[0] = -nums[0]
+        for i in range(len(nums)):
+            if k > 0 and nums[i] < 0:
+                nums[i] = -nums[i]
+                k -= 1
+        
+        print(nums)
+        if k % 2 == 1:
             nums.sort()
-            k -= 1
-        
+            nums[0] = -nums[0]
+
         return sum(nums)
-        
